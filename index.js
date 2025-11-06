@@ -12,12 +12,19 @@ client.once('ready', () => {
   console.log(`Logged in as ${client.user.tag}!`);
 });
 
-client.on('messageCreate', (message) => {
+client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
 
   const content = message.content.toLowerCase();
 
-  if (content === 'meow' || content === 'meowl') {
+  if (content.includes('meow') || content.includes('meowl')) {
+    // Show typing indicator
+    await message.channel.sendTyping();
+
+    // Wait exactly 1 second
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // Send reply
     message.reply('meow');
   }
 });
